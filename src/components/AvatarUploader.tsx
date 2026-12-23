@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Camera, LoaderCircle } from 'lucide-react';
+import { Camera, Loader2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 
@@ -31,7 +31,7 @@ export function AvatarUploader({ onUploaded }: Props) {
   return <div>
     <input ref={input} type="file" accept="image/*" className="hidden" onChange={e => upload(e.target.files?.[0])} />
     <button onClick={() => input.current?.click()} disabled={busy || !user} className="inline-flex items-center gap-2 rounded-lg border border-neon-green px-4 py-2 text-neon-green disabled:opacity-50">
-      {busy ? <LoaderCircle size={18} className="animate-spin" /> : <Camera size={18} />} Upload avatar
+      {busy ? <Loader2 size={18} className="animate-spin" /> : <Camera size={18} />} Upload avatar
     </button>
     {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
   </div>;
